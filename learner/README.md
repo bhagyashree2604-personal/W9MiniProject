@@ -111,13 +111,21 @@ python mp2_rag.py validate > mp2_validation.txt 2>&1
 
 In the **initial** recorded validation, all **5/5** questions cited the expected story, while the automated validator matched **5/22** expected facts. The latter is not a reliable stand-alone measure of semantic correctness; manual inspection found both paraphrases and genuinely missing or unsupported details. See `mp2_reflection.md` and the saved validation output. Re-run validation after final code changes.
 
-## 8. Optional hybrid + rerank experiment
+## 8. Controlled retrieval-depth experiment (`k=3, 5, 7`)
+
+To measure how retrieval depth affects completeness and latency without modifying the provided validation harness, run the controlled evaluation across all five questions:
+
+```bash
+python eval_k.py > mp2_k_comparison.txt
+```
+
+## 9. Optional hybrid + rerank experiment
 
 The optional extension combines:
 
 1. Dense candidate retrieval using OpenAI embeddings and Qdrant.
 2. BM25 keyword candidate retrieval over the same chunks.
-3. Candidate deduplication and cross-encoder reranking.
+3. Candidate deduplication and cross-encoder reranking (`cross-encoder/ms-marco-MiniLM-L-6-v2`).
 
 Once optional dependencies are installed and the hybrid functions are available in `mp2_rag.py`, run:
 
@@ -125,11 +133,21 @@ Once optional dependencies are installed and the hybrid functions are available 
 python test_hybrid_questions.py
 ```
 
-**Important:** If `test_hybrid_questions.py` still imports `mp2_rag_starter`, update it to `import mp2_rag as rag` after renaming the final script. Likewise, update imports in any retained debug scripts.
+The comparison uses all five questions, seven final chunks per method, and records retrieved story/section labels and retrieval latency. It writes `mp2_hybrid_comparison.csv`; `mp2_hybrid_results.txt` holds the console output. This is a **retrieval-only** comparison, not a controlled comparison of generated answers.
 
-The comparison uses all five questions, seven final chunks per method, and records retrieved story/section labels and retrieval latency. It writes `mp2_hybrid_comparison.csv`; `mp2_hybrid_results.txt` can hold the console output. This is a **retrieval-only** comparison, not a controlled comparison of generated answers.
+## 10. Summary of experimental findings
 
-## 9. Summary of experimental findings
+### Retrieval Depth Comparison (`k=3` vs. `k=5` vs. `k=7`)
+
+| Retrieval depth | Source-match | Facts matched | Mean latency |
+|---|---:|---:|---:|
+| `k=3` | 5/5 | 11/20 | 2943 ms |
+| `k=5` | 5/5 | 14/20 | 3005 ms |
+| `k=7` | 5/5 | 14/20 | 3218 ms |
+
+Increasing `k` from `3` to `5` lifted automated fact matches from **11/20 (55%)** to **14/20 (70%)** with only **62 ms** of added mean latency. Expanding further to `k=7` recovered deeper multi-hop details (such as John Clay's real identity in Q1 and Ryder's confession in Q3) while keeping the substring match count at `14/20`.
+
+### Dense vs. Hybrid + Rerank Comparison (`k=7`)
 
 | Metric | Dense retrieval | Hybrid + rerank |
 |---|---:|---:|
@@ -138,16 +156,16 @@ The comparison uses all five questions, seven final chunks per method, and recor
 
 Hybrid + rerank added **330 ms** mean retrieval time (approximately **68.5%** more) without improving story-level source matching. For the Blue Carbuncle question, dense retrieval included the important **James Ryder Confesses** section in the top seven; hybrid + rerank did not. Both methods found relevant sections for the other questions, but section presence alone does not establish answer completeness.
 
-A separate qualitative dense-retrieval experiment found that increasing retrieval depth from `k=5` to `k=7` provided more narrative details in generated answers, although some details remained missing. Manual review also identified an unsupported destination in an Irene Adler answer. See `mp2_reflection.md` for the interpretation and limitations.
-
-**Takeaway:** For this small narrative corpus, dense retrieval was the faster baseline and already found the correct story for all five questions. Hybrid + rerank did not show a measured story-level advantage; further end-to-end evaluation would be needed to establish any answer-quality benefit.
+**Takeaway:** For this small narrative corpus, dense retrieval was the faster baseline and found the correct story for all five questions, with `k=5` offering the strongest trade-off between answer completeness and end-to-end latency. See `mp2_reflection.md` for full interpretation and limitations.
 
 ## Repository contents
 
 ```text
-mp2_rag.py                     # Completed core pipeline
-mp2_reflection.md              # Four required reflection sections + optional extension
-mp2_validation.txt             # Saved validation evidence
+mp2_rag.py                     # Completed core pipeline + hybrid/rerank helpers
+mp2_reflection.md              # Four required reflection sections + experiments
+mp2_validation.txt             # Saved k=3 validation evidence
+eval_k.py                      # Controlled k=3, 5, 7 evaluation script
+mp2_k_comparison.txt           # Saved k=3, 5, 7 evaluation output
 requirements.txt               # Dependencies
 .env.example                   # Safe configuration template
 .gitignore                     # Excludes credentials, caches, local vector DB
@@ -156,4 +174,5 @@ data/predefined_questions.jsonl
 data/learner_questions.jsonl
 test_hybrid_questions.py       # Optional retrieval comparison
 mp2_hybrid_comparison.csv      # Optional comparison results
+mp2_hybrid_results.txt         # Saved hybrid comparison output
 ```
