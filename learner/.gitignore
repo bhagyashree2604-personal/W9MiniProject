@@ -7,5 +7,3 @@ qdrant_data/
 qdrant_storage/
 *.log
 .ipynb_checkpoints/
-.cache/
-.local/
