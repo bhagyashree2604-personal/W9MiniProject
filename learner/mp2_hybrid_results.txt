@@ -1,0 +1,103 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 3613.88it/s]
+Loaded 5 questions and 91 chunks
+
+q1_red_headed_league_assistant: Who was the assistant working at Jabez Wilson's pawnshop, and what was his real identity?
+Expected source: 01_red_headed_league.txt
+  DENSE: source_hit=True, latency=664ms
+    1. 01_red_headed_league.txt | The Red-Headed League
+    2. 01_red_headed_league.txt | Holmes Investigates
+    3. 01_red_headed_league.txt | The Strange Work
+    4. 01_red_headed_league.txt | The Identity of the Assistant
+    5. 01_red_headed_league.txt | The Vacancy in the Red-Headed League
+    6. 01_red_headed_league.txt | Holmes Investigates
+    7. 01_red_headed_league.txt | The Strange Work
+  HYBRID+RERANK: source_hit=True, latency=909ms
+    1. 01_red_headed_league.txt | Holmes Investigates
+    2. 01_red_headed_league.txt | The Strange Work
+    3. 01_red_headed_league.txt | The Red-Headed League
+    4. 01_red_headed_league.txt | The Vacancy in the Red-Headed League
+    5. 01_red_headed_league.txt | The Vacancy in the Red-Headed League
+    6. 01_red_headed_league.txt | The Identity of the Assistant
+    7. 01_red_headed_league.txt | The Strange Work
+
+q2_speckled_band_murder_weapon: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
+Expected source: 02_speckled_band.txt
+  DENSE: source_hit=True, latency=485ms
+    1. 02_speckled_band.txt | Holmes Investigates
+    2. 02_speckled_band.txt | Helen's Predicament
+    3. 02_speckled_band.txt | The Explanation
+    4. 02_speckled_band.txt | The Death of Julia Stoner
+    5. 02_speckled_band.txt | The Death of Julia Stoner
+    6. 02_speckled_band.txt | The Explanation
+    7. 02_speckled_band.txt | Stoke Moran and Doctor Roylott
+  HYBRID+RERANK: source_hit=True, latency=824ms
+    1. 02_speckled_band.txt | Holmes Investigates
+    2. 02_speckled_band.txt | Stoke Moran and Doctor Roylott
+    3. 02_speckled_band.txt | Stoke Moran and Doctor Roylott
+    4. 02_speckled_band.txt | Holmes Investigates
+    5. 02_speckled_band.txt | The Explanation
+    6. 02_speckled_band.txt | The Explanation
+    7. 02_speckled_band.txt | The Adventure of the Speckled Band
+
+q3_blue_carbuncle: How did the valuable blue carbuncle end up inside a Christmas goose, and who was responsible for stealing it?
+Expected source: 03_blue_carbuncle.txt
+  DENSE: source_hit=True, latency=416ms
+    1. 03_blue_carbuncle.txt | The Carbuncle
+    2. 03_blue_carbuncle.txt | The Theft at the Cosmopolitan
+    3. 03_blue_carbuncle.txt | Holmes Lets Him Go
+    4. 03_blue_carbuncle.txt | The Hat and the Goose
+    5. 03_blue_carbuncle.txt | Tracing Henry Baker
+    6. 03_blue_carbuncle.txt | James Ryder Confesses
+    7. 03_blue_carbuncle.txt | The Hat and the Goose
+  HYBRID+RERANK: source_hit=True, latency=772ms
+    1. 03_blue_carbuncle.txt | The Carbuncle
+    2. 03_blue_carbuncle.txt | The Theft at the Cosmopolitan
+    3. 03_blue_carbuncle.txt | The Hat and the Goose
+    4. 03_blue_carbuncle.txt | Tracing Henry Baker
+    5. 03_blue_carbuncle.txt | Tracing Henry Baker
+    6. 03_blue_carbuncle.txt | The Hat and the Goose
+    7. 03_blue_carbuncle.txt | Holmes Lets Him Go
+
+q4_engineers_thumb: Why was Victor Hatherley hired to inspect a hydraulic press, and what happened when he discovered its true purpose?
+Expected source: 04_engineers_thumb.txt
+  DENSE: source_hit=True, latency=439ms
+    1. 04_engineers_thumb.txt | The Hydraulic Press
+    2. 04_engineers_thumb.txt | The Mysterious Engagement
+    3. 04_engineers_thumb.txt | The Mysterious Engagement
+    4. 04_engineers_thumb.txt | The Coining Operation
+    5. 04_engineers_thumb.txt | Victor Hatherley, Hydraulic Engineer
+    6. 04_engineers_thumb.txt | The Hydraulic Press
+    7. 04_engineers_thumb.txt | The Hydraulic Press
+  HYBRID+RERANK: source_hit=True, latency=793ms
+    1. 04_engineers_thumb.txt | The Hydraulic Press
+    2. 04_engineers_thumb.txt | The Mysterious Engagement
+    3. 04_engineers_thumb.txt | The Mysterious Engagement
+    4. 04_engineers_thumb.txt | Victor Hatherley, Hydraulic Engineer
+    5. 04_engineers_thumb.txt | The Hydraulic Press
+    6. 04_engineers_thumb.txt | The Coining Operation
+    7. 04_engineers_thumb.txt | The Mysterious Engagement
+
+q5_scandal_bohemia: How did Sherlock Holmes discover where Irene Adler kept the compromising photograph, and why was he ultimately unable to recover it for the King of Bohemia?
+Expected source: 05_scandal_in_bohemia.txt
+  DENSE: source_hit=True, latency=406ms
+    1. 05_scandal_in_bohemia.txt | The Photograph
+    2. 05_scandal_in_bohemia.txt | Irene Adler Wins
+    3. 05_scandal_in_bohemia.txt | The Photograph
+    4. 05_scandal_in_bohemia.txt | The Smoke and Fire Plan
+    5. 05_scandal_in_bohemia.txt | The Execution
+    6. 05_scandal_in_bohemia.txt | Irene Adler Wins
+    7. 05_scandal_in_bohemia.txt | The Execution
+  HYBRID+RERANK: source_hit=True, latency=764ms
+    1. 05_scandal_in_bohemia.txt | The Photograph
+    2. 05_scandal_in_bohemia.txt | The Smoke and Fire Plan
+    3. 05_scandal_in_bohemia.txt | The Photograph
+    4. 05_scandal_in_bohemia.txt | The Smoke and Fire Plan
+    5. 05_scandal_in_bohemia.txt | Irene Adler Wins
+    6. 05_scandal_in_bohemia.txt | Irene Adler Wins
+    7. 05_scandal_in_bohemia.txt | Irene Adler Wins
+
+Saved comparison: /voc/work/learner/mp2_hybrid_comparison.csv
+DENSE: source hits 5/5, mean retrieval latency 482ms
+HYBRID+RERANK: source hits 5/5, mean retrieval latency 812ms
+Note: source hit checks whether the expected story appears anywhere in the top 7; this does not measure answer quality.

@@ -1,0 +1,11 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.pyc
+qdrant_data/
+qdrant_storage/
+*.log
+.ipynb_checkpoints/
+.cache/
+.local/
