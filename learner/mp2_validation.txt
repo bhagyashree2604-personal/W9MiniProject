@@ -7,14 +7,14 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
       Cited: 01_red_headed_league.txt
       Expected: 01_red_headed_league.txt
       Facts matched: 1/5
-      Latency: 8655ms
+      Latency: 3545ms
 
   ✓ q2_speckled_band_murder_weapon
       Q: What killed Julia Stoner at Stoke Moran, and how was the method discovered?
       Cited: 02_speckled_band.txt
       Expected: 02_speckled_band.txt
-      Facts matched: 5/6
-      Latency: 3106ms
+      Facts matched: 4/6
+      Latency: 2710ms
 
   Source-match: 2/2
 
@@ -24,22 +24,22 @@ Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF
       Q: How did the valuable blue carbuncle end up inside a Christmas goose, and who was responsible for stealing it?
       Cited: 03_blue_carbuncle.txt
       Expected: 03_blue_carbuncle.txt
-      Facts matched: 0/3
-      Latency: 3925ms
+      Facts matched: 3/3
+      Latency: 3066ms
 
   ✓ q4_engineers_thumb
       Q: Why was Victor Hatherley hired to inspect a hydraulic press, and what happened when he discovered its true purpose?
       Cited: 04_engineers_thumb.txt
       Expected: 04_engineers_thumb.txt
-      Facts matched: 0/4
-      Latency: 3478ms
+      Facts matched: 2/3
+      Latency: 2521ms
 
   ✓ q5_scandal_bohemia
       Q: How did Sherlock Holmes discover where Irene Adler kept the compromising photograph, and why was he ultimately unable to recover it for the King of Bohemia?
       Cited: 05_scandal_in_bohemia.txt
       Expected: 05_scandal_in_bohemia.txt
-      Facts matched: 0/4
-      Latency: 4488ms
+      Facts matched: 1/3
+      Latency: 2578ms
 
   Source-match: 3/3
-Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 8568.46it/s]
+Loading weights:   0%|          | 0/105 [00:00<?, ?it/s]Loading weights: 100%|██████████| 105/105 [00:00<00:00, 2567.06it/s]

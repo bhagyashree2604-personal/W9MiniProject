@@ -1,25 +1,17 @@
-"""MP2 · Mini-RAG — Starter Template
-====================================
+"""MP2 · Mini-RAG
+=================
 
-You'll build a complete RAG pipeline over the Sherlock Holmes corpus in this
-file. Fill in every TODO. The reference solution is ~250 lines, but yours can
-be shorter or longer — what matters is that it works end-to-end.
-
-Pipeline you're building:
+End-to-end RAG pipeline over the Sherlock Holmes corpus:
     corpus/*.txt  →  chunks  →  embeddings  →  Qdrant
                                                   ↓
                               question  →  retrieve  →  answer + citations
 
-Run sequence (once you've filled in the TODOs):
+Run sequence:
     pip install -r requirements.txt
-    source .env                 # exports your OpenAI + Qdrant credentials
+    source .env                 # exports your OpenAI credentials
     python mp2_rag.py ingest    # builds the collection (run once)
     python mp2_rag.py ask       # interactive Q&A loop
-    python mp2_rag.py validate  # runs against data/predefined_questions.jsonl
-
-Tip: get the CORE pipeline working FIRST (Steps 1-7 below), THEN come back to
-polish and add your 3 questions. Don't try to perfect each step before moving
-on — you'll learn more from a rough end-to-end loop than a polished half.
+    python mp2_rag.py validate  # runs against predefined and learner questions
 """
 from __future__ import annotations
 
@@ -48,10 +40,6 @@ TARGET_CHUNK_SIZE = 500   # characters
 CHUNK_OVERLAP     = 80    # characters
 
 openai = OpenAI()
-#qdrant = QdrantClient(
- #   url=os.environ["QDRANT_URL"],
-  #  api_key=os.environ.get("QDRANT_API_KEY"),
-#)
 QDRANT_PATH = "./qdrant_data"
 qdrant = QdrantClient(path=QDRANT_PATH)
 
@@ -175,10 +163,6 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
     """Batch-embed a list of texts using OpenAI's embedding model.
 
     Returns a list of 1536-dim float vectors (same order as inputs).
-
-    TODO:
-      - Call openai.embeddings.create with EMBEDDING_MODEL and the texts
-      - Extract the embedding vectors from the response
     """
     if not texts:
         return []
@@ -203,7 +187,6 @@ def embed_texts(texts: list[str]) -> list[list[float]]:
 def setup_collection() -> None:
     """Create (or recreate) the Qdrant collection.
 
-    TODO:
       - Use qdrant.recreate_collection
       - VectorParams with EMBEDDING_DIM and Distance.COSINE
     """
@@ -233,7 +216,6 @@ def setup_collection() -> None:
 def ingest_chunks(chunks: list[dict[str, Any]]) -> None:
     """
     Embed document chunks and store them in Qdrant.
-    TODO:
       - Call embed_texts on the chunk texts
       - Build PointStruct objects (id=uuid, vector, payload=chunk dict)
       - qdrant.upsert
@@ -288,7 +270,6 @@ def retrieve(query: str, k: int = 3) -> list[dict[str, Any]]:
     Retrieve the top-k most relevant chunks from Qdrant.
 
     Uses OpenAI embeddings and cosine similarity.
-    TODO:
       - Embed the query
       - qdrant.search with the query vector, limit=k
       - Return list of chunk dicts (include score for citations)
@@ -327,43 +308,10 @@ several relevant excerpts. Use ONLY the provided excerpts to answer. If the
 excerpts don't contain the answer, say so plainly. Cite the source (story title
 + section) in your answer."""
 
-UPDATED_SYSTEM_PROMPT = """
-You are a retrieval-augmented assistant answering
-questions about Sherlock Holmes stories.
-
-STRICT GROUNDING RULES:
-
-1. Use ONLY the provided retrieved excerpts.
-
-2. Every factual statement must be supported
-   by the retrieved context.
-
-3. Do not introduce locations, dates, names,
-   motivations, or events from outside knowledge.
-
-4. Preserve exact factual details from the source,
-   especially names, locations, and sequences of events.
-
-5. Answer every part of the user's question.
-
-6. For multi-step questions, explain the complete
-   sequence of events supported by the context.
-
-7. Cite the story title and section for each
-   important factual claim.
-
-8. If the retrieved excerpts do not contain enough
-   information, explicitly acknowledge the limitation.
-
-9. Before finalizing, check whether every factual
-   statement is supported by the excerpts.
-"""
-
 def answer(question: str, k: int = 3) -> dict[str, Any]:
     """
     Generate a grounded answer using retrieved context.
 
-   TODO:
       - Call retrieve(question, k=k)
       - Format the retrieved chunks into a context string
         (include "[Source: <title> — <section>]" before each)
@@ -423,7 +371,7 @@ Include story title and section citations.
         messages=[
             {
                 "role": "system",
-                "content": UPDATED_SYSTEM_PROMPT
+                "content": SYSTEM_PROMPT
             },
             {
                 "role": "user",

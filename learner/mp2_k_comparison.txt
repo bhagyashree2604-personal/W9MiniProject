@@ -1,0 +1,131 @@
+
+============================================================
+Running 5-question evaluation with k=3
+============================================================
+  ✓ q1_red_headed_league_assistant (k=3)
+      Cited: 01_red_headed_league.txt
+      Facts matched: 1/5
+      Latency: 3625ms
+      Answer: The assistant working at Jabez Wilson's pawnshop was Vincent Spaulding. His real identity is not explicitly stated in the excerpts, but he is described as small, quick, and clever, with a fondness for photography. He worked for half wages to learn the trade and managed the pawnshop while Wilson was occupied with the Red-Headed League. (Source: The Red-Headed League - Holmes Investigates and The Red-Headed League - The Strange Work)
+
+  ✓ q2_speckled_band_murder_weapon (k=3)
+      Cited: 02_speckled_band.txt
+      Facts matched: 4/6
+      Latency: 2815ms
+      Answer: Julia Stoner was killed by a snake that had been trained by Doctor Roylott to climb the bell-rope through the ventilator and back. The method was discovered when Holmes explained that the snake bit Julia as she lay in bed, leaving no visible mark due to its tiny puncture and quick action. The bed was bolted in position to prevent the victim from being moved out of range of the snake. This information is detailed in "The Adventure of the Speckled Band - The Explanation."
+
+  ✓ q3_blue_carbuncle (k=3)
+      Cited: 03_blue_carbuncle.txt
+      Facts matched: 3/3
+      Latency: 3049ms
+      Answer: The valuable blue carbuncle ended up inside a Christmas goose when Peterson's wife found it embedded in the bird's crop while preparing it for the table. The gemstone was stolen from the Countess of Morcar's bedroom at the Hotel Cosmopolitan five days earlier. The person responsible for stealing it was James Ryder, an attendant at the hotel, who had given evidence at the magistrate's investigation (The Adventure of the Blue Carbuncle - The Carbuncle; The Adventure of the Blue Carbuncle - The Theft at the Cosmopolitan).
+
+  ✓ q4_engineers_thumb (k=3)
+      Cited: 04_engineers_thumb.txt
+      Facts matched: 2/3
+      Latency: 2495ms
+      Answer: Victor Hatherley was hired to inspect a hydraulic press because the press had developed a leak, and Colonel Lysander Stark, the owner, wanted Hatherley to recommend repairs (The Adventure of the Engineer's Thumb - The Mysterious Engagement). However, upon examining the press, Hatherley discovered that it had never been used to compress fuller's earth or any clay-like substance, as the floor of the press chamber was marked by a metallic crust instead (The Adventure of the Engineer's Thumb - The Hydraulic Press). This indicated that the true purpose of the press was likely something sinister, leading to a dangerous situation for Hatherley.
+
+  ✓ q5_scandal_bohemia (k=3)
+      Cited: 05_scandal_in_bohemia.txt
+      Facts matched: 1/3
+      Latency: 2730ms
+      Answer: Sherlock Holmes discovered where Irene Adler kept the compromising photograph by cleverly observing her actions. He flung open the sliding panel above the bell-pull, which revealed that the photograph was gone, replaced by a photograph of Irene Adler alone and a letter addressed to him. This indicates that he was able to deduce her hiding place through his investigative skills, but ultimately, he was unable to recover the photograph for the King of Bohemia because Adler had already taken it and left a letter for Holmes instead (A Scandal in Bohemia - Irene Adler Wins).
+
+The King had previously tried various methods to retrieve the photograph, including burgling Adler's house and intercepting her luggage, but none were successful (A Scandal in Bohemia - The Photograph).
+
+
+============================================================
+Running 5-question evaluation with k=5
+============================================================
+  ✓ q1_red_headed_league_assistant (k=5)
+      Cited: 01_red_headed_league.txt
+      Facts matched: 1/5
+      Latency: 2684ms
+      Answer: The assistant working at Jabez Wilson's pawnshop was Vincent Spaulding. His real identity, as deduced by Holmes, was that he was involved in a scheme to tunnel from Wilson's cellar to the vault of the City and Suburban Bank. This was part of an elaborate device to get Wilson out of his shop while Spaulding managed it. 
+
+(Source: The Red-Headed League - Holmes Investigates, The Identity of the Assistant)
+
+  ✓ q2_speckled_band_murder_weapon (k=5)
+      Cited: 02_speckled_band.txt
+      Facts matched: 5/6
+      Latency: 3422ms
+      Answer: Julia Stoner was killed by a snake that had been trained by her stepfather, Doctor Roylott. The method was discovered when Holmes explained that Doctor Roylott had trained the snake to climb the bell-rope through the ventilator and back, and it had bitten Julia as she lay in bed. The bite left no visible mark due to its tiny puncture and quick action. The bed was bolted in position to prevent Julia from moving out of range of the snake. This information is detailed in "The Adventure of the Speckled Band - The Explanation." 
+
+Additionally, Julia's last words indicated her fear of the snake, referring to it as "the band" in her final moments, as noted in "The Adventure of the Speckled Band - The Death of Julia Stoner."
+
+  ✓ q3_blue_carbuncle (k=5)
+      Cited: 03_blue_carbuncle.txt
+      Facts matched: 3/3
+      Latency: 2830ms
+      Answer: The valuable blue carbuncle ended up inside a Christmas goose because it was embedded in the bird's crop when Peterson's wife found it while preparing the goose for the table. The gemstone was stolen from the Countess of Morcar's bedroom at the Hotel Cosmopolitan five days earlier. The person responsible for stealing it was James Ryder, an attendant at the hotel, who had given evidence at the magistrate's investigation (The Adventure of the Blue Carbuncle - The Carbuncle and The Theft at the Cosmopolitan).
+
+  ✓ q4_engineers_thumb (k=5)
+      Cited: 04_engineers_thumb.txt
+      Facts matched: 3/3
+      Latency: 2716ms
+      Answer: Victor Hatherley was hired to inspect a hydraulic press because it had developed a leak, and Colonel Lysander Stark, the owner, wanted him to recommend repairs (The Adventure of the Engineer's Thumb - The Mysterious Engagement). However, upon examining the press, Hatherley discovered that it was not being used for its stated purpose of compressing fuller's earth; instead, it was being used to stamp counterfeit half-crowns from a base alloy of nickel and tin (The Adventure of the Engineer's Thumb - The Coining Operation). This revelation indicated that the "fuller's earth" cover story was a ruse to conceal the true nature of the operation (The Adventure of the Engineer's Thumb - The Coining Operation).
+
+  ✓ q5_scandal_bohemia (k=5)
+      Cited: 05_scandal_in_bohemia.txt
+      Facts matched: 2/3
+      Latency: 3372ms
+      Answer: Sherlock Holmes discovered where Irene Adler kept the compromising photograph by engineering a situation that would prompt her to reveal its hiding place. He planned to create a disturbance outside her home, Briony Lodge, using a smoke rocket. When Watson threw the rocket and shouted "Fire!", Adler reacted by revealing the location of the photograph through her actions. 
+
+However, Holmes was ultimately unable to recover the photograph for the King of Bohemia because, upon arriving at Adler's home the next day, he found that the photograph was no longer there. Instead, he found a photograph of Irene Adler alone and a letter addressed to him, indicating that she had outsmarted him and retained the photograph as a means of protection against any future threats (A Scandal in Bohemia - The Photograph, A Scandal in Bohemia - Irene Adler Wins, A Scandal in Bohemia - The Smoke and Fire Plan, A Scandal in Bohemia - The Execution).
+
+
+============================================================
+Running 5-question evaluation with k=7
+============================================================
+  ✓ q1_red_headed_league_assistant (k=7)
+      Cited: 01_red_headed_league.txt
+      Facts matched: 2/5
+      Latency: 2567ms
+      Answer: The assistant working at Jabez Wilson's pawnshop was Vincent Spaulding. His real identity was that of John Clay, a criminal who was tunneling from Wilson's cellar to the vault of the City and Suburban Bank. This was part of an elaborate scheme to distract Wilson while he executed his plan. 
+
+(Source: The Red-Headed League - Holmes Investigates, The Identity of the Assistant)
+
+  ✓ q2_speckled_band_murder_weapon (k=7)
+      Cited: 02_speckled_band.txt
+      Facts matched: 5/6
+      Latency: 3395ms
+      Answer: Julia Stoner was killed by a snake that had been trained by her stepfather, Doctor Roylott. The method was discovered when Holmes explained that Doctor Roylott had trained the snake to climb the bell-rope through the ventilator and back, and on the night of Julia's death, the snake bit her as she lay in bed. The bite left no visible mark due to its tiny puncture and quick action. The bed was bolted in position to prevent Julia from moving out of range of the snake. This information is detailed in "The Adventure of the Speckled Band" in the sections "The Explanation" and "The Death of Julia Stoner."
+
+  ✓ q3_blue_carbuncle (k=7)
+      Cited: 03_blue_carbuncle.txt
+      Facts matched: 3/3
+      Latency: 3470ms
+      Answer: The valuable blue carbuncle ended up inside a Christmas goose because James Ryder, who had stolen the stone from the Countess of Morcar's jewel case with the help of the Countess's maid, Catherine Cusack, panicked and pushed the stone down the throat of one of his sister's geese. This goose was one of several marked for sale at Christmas. Ryder had fled to his sister's house after the theft, and by the time he returned to choose his goose, his sister had already sold it (The Adventure of the Blue Carbuncle - James Ryder Confesses).
+
+James Ryder was responsible for stealing the blue carbuncle (The Adventure of the Blue Carbuncle - James Ryder Confesses).
+
+  ✓ q4_engineers_thumb (k=7)
+      Cited: 04_engineers_thumb.txt
+      Facts matched: 2/3
+      Latency: 3086ms
+      Answer: Victor Hatherley was hired to inspect a hydraulic press because Colonel Lysander Stark claimed it had developed a leak and needed repairs. However, upon examining the press, Hatherley discovered that it had never been used for its stated purpose of compressing fuller's earth, as the floor was marked by a metallic crust instead. When Hatherley pointed out the necessary repairs, Colonel Stark's demeanor changed, and he trapped Hatherley in the press chamber, intending to crush him with the descending head of the press, which was a kill mechanism. 
+
+This sequence of events is detailed in "The Adventure of the Engineer's Thumb" in the sections titled "The Mysterious Engagement," "The Hydraulic Press," and "The Coining Operation."
+
+  ✓ q5_scandal_bohemia (k=7)
+      Cited: 05_scandal_in_bohemia.txt
+      Facts matched: 2/3
+      Latency: 3574ms
+      Answer: Sherlock Holmes discovered where Irene Adler kept the compromising photograph by engineering a plan that would cause her to reveal its hiding place through her own actions. He created a scenario where a quarrel would lead to a smoke rocket being thrown into her sitting-room, prompting her to react. When the smoke rocket was thrown and cries of "Fire!" echoed, Irene Adler dashed to a sliding panel above the bell-pull and took out the photograph. 
+
+However, Holmes was ultimately unable to recover the photograph for the King of Bohemia because, upon returning to Adler's house the next morning, he found that she had already left for a new life in America, taking the photograph with her. 
+
+This information is detailed in the following excerpts:
+- Discovery of the hiding place: "Holmes plans for that evening. He needs Irene Adler to betray, by her own action, the hiding-place of the photograph." (A Scandal in Bohemia - The Smoke and Fire Plan)
+- The photograph is gone: "The photograph is gone. In its place is a photograph of Irene Adler alone, in evening dress, and a letter addressed to 'Sherlock Holmes, Esq. To be left till called for.'" (A Scandal in Bohemia - Irene Adler Wins)
+
+
+============================================================
+SUMMARY TABLE (for mp2_reflection.md)
+============================================================
+| Retrieval depth | Source-match | Facts matched | Mean latency |
+|---|---:|---:|---:|
+| `k=3` | 5/5 | 11/20 | 2943 ms |
+| `k=5` | 5/5 | 14/20 | 3005 ms |
+| `k=7` | 5/5 | 14/20 | 3218 ms |

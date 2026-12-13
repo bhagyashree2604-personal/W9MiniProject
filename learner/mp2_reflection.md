@@ -4,36 +4,35 @@
 
 I built a RAG pipeline directly with Python, OpenAI (`text-embedding-3-small` and `gpt-4o-mini`), and Qdrant, without LangChain or LlamaIndex. It loaded all five Sherlock Holmes story summaries, created 91 chunks, and successfully ingested them into the `mp2_sherlock` collection. Keeping the story filename, title, and section with each chunk made the generated citations traceable.
 
-In the initial validation, all five questions cited their expected story (5/5 source matches). This showed that dense retrieval reliably identified the relevant story for this small corpus, although it did not establish that every answer was complete or fully supported.
+In validation, all five questions cited their expected story (5/5 source matches). This showed that dense retrieval reliably identified the relevant story for this small corpus, although it did not establish that every answer was complete or fully supported.
 
 ## What didn't work
 
-The initial automated validator matched only 5 of 22 expected facts, despite 5/5 correct story matches. Some low scores appeared to reflect differences in wording rather than incorrect meaning, but manual review also revealed genuine gaps. The first answer about Victor Hatherley omitted the attempted murder, and a later answer still left out his escape and loss of his thumb. One answer about Irene Adler stated that she went to America, an unsupported destination relative to the supplied summary's account of her departure for the Continent.
+The initial automated validator matched only 5 of 22 expected facts, despite 5/5 correct story matches. After refining `expected_facts` in `learner_questions.jsonl` from full sentences to atomic key phrases, the `k=3` validation run matched **11 of 20** expected facts (`5/11` predefined and `6/9` learner), confirming that full-sentence substring matching had masked partial recall while multi-section details on Q1 (`1/5`), Q4 (`2/3`), and Q5 (`1/3`) were still omitted at `k=3`. Manual review also revealed genuine gaps in earlier runs, including omitting Victor Hatherley's attempted murder and loss of his thumb, and introducing an unsupported destination in one answer about Irene Adler.
 
-This showed that correct source citations do not automatically guarantee claim-level factual grounding. It also showed that multi-part narrative questions can require passages from several sections.
+This showed that correct source citations do not automatically guarantee claim-level factual grounding. It also showed that multi-part narrative questions require retrieving passages from several sections.
 
 ## What I'd change
 
 With another five hours, I would add claim-level verification: check each generated factual statement against retrieved excerpts and remove or qualify unsupported details. I would also improve multi-part question handling by explicitly checking whether the answer covers the cause, sequence of events, and outcome where relevant.
 
-I tested increasing the number of retrieved chunks from `k=5` to `k=7`. The later answers included more narrative details, such as Ryder's concealment of the gemstone and Stark's attempted murder, but some details remained missing. I would evaluate several retrieval depths using the same five questions, recording answer completeness, groundedness, and end-to-end latency before selecting a default.
+Based on my controlled retrieval-depth evaluation across `k=3`, `k=5`, and `k=7`, I would also raise the default retrieval depth from `k=3` to `k=5` (with a post-retrieval deduplication or reranking step if expanding further to `k=7`) so multi-part answers capture all relevant story sections without diluting prompt focus.
 
 ## One surprise
 
-I was surprised that 100% story-level source matching coexisted with only 5/22 automated fact matches and at least one unsupported detail in a generated answer. The experiment taught me to distinguish story retrieval, section relevance, answer completeness, and factual faithfulness rather than treating a correct citation as proof of a correct answer.
+I was surprised that 100% story-level source matching coexisted with only 11/20 automated fact matches at `k=3`—and that increasing `k` from `5` to `7` did not monotonically improve the automated fact score (`14/20` at both `k=5` and `k=7`), because a larger context window shifted which detail the model emphasized in Q4 (highlighting the press kill-mechanism rather than the word "counterfeit"). The experiment taught me to distinguish story retrieval, section relevance, answer completeness, and factual faithfulness rather than treating a correct citation as proof of a complete answer.
 
 ## Retrieval Depth Experiment: k=3, k=5, and k=7
 
-I examined how the number of retrieved chunks affected answers to the Sherlock Holmes questions. The table distinguishes the initial validation from later qualitative answer reviews; I did not run an identical five-question, scored evaluation at every `k` value.
+I ran a controlled evaluation across all five questions (the two predefined questions and three learner-authored questions) using the same `gpt-4o-mini` model, system prompt, and Qdrant collection while varying `k` across `3`, `5`, and `7`.
 
-| Retrieval depth | Evidence recorded | Observation | Limitation |
-|---|---|---|---|
-| `k=3` | The original pipeline configuration used a top-3 retrieval default. The initial validation reported **5/5 expected-story matches** and **5/22 automated expected-fact matches**. | Correct story selection was possible even with a small context window, but answers were not consistently complete. | The saved validation output did not record the effective `k`, so these scores should **not** be treated as a confirmed controlled `k=3` result without checking the script used for that run. |
-| `k=5` | I manually reviewed generated answers for learner questions Q3-Q5 using `answer(question, k=5)`. | Q3 identified Ryder but omitted the concealment and goose mix-up; Q4 explained counterfeiting but omitted the attack and escape; Q5 explained the staged fire and missing photograph but lacked some details of Adler's recognition. | Qualitative review only; no separate fact-match or latency summary was recorded for this setting. |
-| `k=7` | I reran the same three learner questions with `answer(question, k=7)`. | Q3 included Ryder hiding the gem in a goose; Q4 included Stark's attempted murder; Q5 described the sliding panel and Adler leaving with the photograph. | Some details were still missing or unsupported; no comparable five-question automated score was recorded. |
+| Retrieval depth | Source-match | Facts matched | Mean latency | Observed answer behavior |
+|---|---:|---:|---:|---|
+| `k=3` | 5/5 | 11/20 | 2943 ms | Identified the right story on every question, but missed key multi-section details: omitted John Clay's real identity in Q1 (`1/5`), omitted the counterfeiting operation in Q4 (`2/3`), and omitted the smoke-rocket fire ruse in Q5 (`1/3`). |
+| `k=5` | 5/5 | 14/20 | 3005 ms | Improved fact recall (+3 facts) with almost no latency penalty (+62 ms). Recovered the counterfeiting half-crown operation in Q4 (`3/3`) and the smoke-rocket/fire ruse in Q5 (`2/3`), though Q1 still omitted John Clay's name (`1/5`). |
+| `k=7` | 5/5 | 14/20 | 3218 ms | Matched `14/20` facts (+275 ms over `k=3`). Recovered John Clay's real identity in Q1 (`2/5`), Ryder stuffing the gem down the goose's throat in Q3 (`3/3`), and Stark's press kill-mechanism in Q4 (`2/3`), though Q4 omitted the word "counterfeit" in favor of describing the press trap. |
 
-**Interpretation:** Moving from five to seven retrieved chunks improved the completeness of these three observed answers, but did not guarantee factual faithfulness. I cannot claim a measured score improvement across `k=3`, `k=5`, and `k=7` without running the same questions and evaluator under each setting. My next experiment would fix the prompt and model, run all five questions at each `k`, and compare grounded fact coverage, unsupported claims, and end-to-end latency.
-
+**Interpretation:** Moving from `k=3` to `k=5` delivered the best balance of completeness and speed—lifting automated fact matches from **11/20 (55%)** to **14/20 (70%)** while adding only **62 ms** of mean latency. Increasing further to `k=7` recovered deeper multi-hop details (such as John Clay's identity in Q1 and Ryder's confession in Q3), but also introduced mild context trade-offs where the model emphasized the press kill-mechanism over the counterfeiting motive in Q4, keeping the automated substring score at `14/20` while adding latency.
 
 ## Optional Extension: Did Hybrid Retrieval and Reranking Help?
 
